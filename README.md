@@ -20,8 +20,9 @@ Output goes to `dist/`.
 
 ## Deploying
 
-This project deploys automatically via Vercel on every push to `main`. Just
-push changes to GitHub and Vercel handles the rest.
+This project deploys automatically via Cloudflare Pages on every push to `main`.
+Pushes to any other branch build a preview deployment on Cloudflare Pages
+without touching the live site.
 
 ## Adding a blog post
 

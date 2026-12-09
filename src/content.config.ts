@@ -9,6 +9,7 @@ export const blogCategories = [
   'Landscaping',
   'Hardscaping',
   'Lighting',
+  'Roofing',
 ] as const;
 
 const blog = defineCollection({
