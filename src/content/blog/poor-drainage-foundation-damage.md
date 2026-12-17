@@ -51,5 +51,4 @@ Bloom Exteriors designs and installs French drains and underground drainage syst
 
 ## Related Reading
 - [Underground Drainage Solutions: A Homeowner's Guide](/blog/underground-drainage-solutions/)
-- [Sprinkler System 101: Keeping Your Lawn Healthy Without Wasting Water](/blog/sprinkler-system-101/)
 - [Browse all our exterior services](/services)

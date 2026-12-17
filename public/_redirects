@@ -1,2 +1,7 @@
 https://bloomexteriorservices.com/*  https://bloomexteriors.com/:splat  301!
 https://www.bloomexteriorservices.com/*  https://bloomexteriors.com/:splat  301!
+/irrigation  /services  301
+/irrigation/  /services  301
+/irrigation/*  /services  301
+/blog/sprinkler-system-101  /blog  301
+/blog/sprinkler-system-101/  /blog  301

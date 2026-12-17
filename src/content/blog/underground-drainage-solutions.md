@@ -36,5 +36,4 @@ best next step. [Contact us](/contact) for a consultation.
 
 ## Related Reading
 - [How Poor Drainage Damages Your Foundation (and How to Prevent It)](/blog/poor-drainage-foundation-damage/)
-- [Sprinkler System 101: Keeping Your Lawn Healthy Without Wasting Water](/blog/sprinkler-system-101/)
 - [Browse all our exterior services](/services)
