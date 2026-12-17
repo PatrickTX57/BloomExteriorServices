@@ -12,7 +12,7 @@ export const lightingCities: LightingCity[] = [
     name: 'Plano',
     region: 'Collin County',
     intro:
-      "Plano is home base for Bloom Exterior Services, so it's where we install and service the most lighting systems. From the mature tree canopy of Willow Bend and Deerfield to newer construction near Legacy West, we design permanent architectural lighting and seasonal holiday lighting that fits the character of your neighborhood.",
+      "Plano is home base for Bloom Exteriors, so it's where we install and service the most lighting systems. From the mature tree canopy of Willow Bend and Deerfield to newer construction near Legacy West, we design permanent architectural lighting and seasonal holiday lighting that fits the character of your neighborhood.",
     neighborhoods: ['Willow Bend', 'Deerfield', 'Legacy West', 'Historic Downtown Plano'],
   },
   {

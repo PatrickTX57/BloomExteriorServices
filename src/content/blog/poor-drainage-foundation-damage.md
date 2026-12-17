@@ -47,7 +47,7 @@ The fix isn't always a foundation repair. In many cases, redirecting water away 
 
 If you're seeing pooling water, cracks, or other warning signs, it's worth getting a drainage assessment before the problem grows into a foundation repair. A properly designed drainage system is almost always less expensive than fixing foundation damage after the fact.
 
-Bloom Exterior Services designs and installs French drains and underground drainage systems throughout Plano, Frisco, Allen, McKinney, and the broader DFW metro. [Contact us](/contact) for a free, no-obligation inspection.
+Bloom Exteriors designs and installs French drains and underground drainage systems throughout Plano, Frisco, Allen, McKinney, and the broader DFW metro. [Contact us](/contact) for a free, no-obligation inspection.
 
 ## Related Reading
 - [Underground Drainage Solutions: A Homeowner's Guide](/blog/underground-drainage-solutions/)

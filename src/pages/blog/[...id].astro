@@ -27,7 +27,7 @@ const pubDate = new Date(sanityPost ? sanityPost.publishedAt : post.data.pubDate
 const image = sanityPost ? sanityPost.mainImage : post.data.image;
 const imageAlt = sanityPost ? title : (post.data.imageAlt || title);
 ---
-<BaseLayout title=`${title} | Bloom Exterior Services` description={description}>
+<BaseLayout title=`${title} | Bloom Exteriors` description={description}>
   <article class="post">
     <div class="post-header">
       {category && <span class="post-category">{category}</span>}

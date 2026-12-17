@@ -41,7 +41,7 @@ For flower beds, shrubs, and garden areas, drip irrigation is often a better fit
 
 ## Ready for an Upgrade or a Tune-Up?
 
-Whether you're installing a new system, adding drip zones to existing beds, or just need a seasonal tune-up, Bloom Exterior Services designs and services irrigation systems throughout Plano, Frisco, Allen, McKinney, and the DFW metro. [Contact us](/contact) for a free consultation.
+Whether you're installing a new system, adding drip zones to existing beds, or just need a seasonal tune-up, Bloom Exteriors designs and services irrigation systems throughout Plano, Frisco, Allen, McKinney, and the DFW metro. [Contact us](/contact) for a free consultation.
 
 ## Related Reading
 - [Underground Drainage Solutions: A Homeowner's Guide](/blog/underground-drainage-solutions/)

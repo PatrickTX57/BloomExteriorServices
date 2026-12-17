@@ -20,7 +20,7 @@ export const irrigationCities: IrrigationCity[] = [
     name: 'Plano',
     region: 'Collin County',
     intro:
-      'As Bloom Exterior Services\u2019 home base, Plano is where we install and service the most sprinkler systems in the DFW metro. From established lawns in Willow Bend and Deerfield to new construction near Legacy West, we design irrigation zones that keep grass healthy without wasting water.',
+      'As Bloom Exteriors\u2019 home base, Plano is where we install and service the most sprinkler systems in the DFW metro. From established lawns in Willow Bend and Deerfield to new construction near Legacy West, we design irrigation zones that keep grass healthy without wasting water.',
     zips: ['75093', '75025', '75023', '75075', '75024', '75074'],
   },
   {

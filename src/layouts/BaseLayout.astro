@@ -10,7 +10,7 @@ const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonicalUrl = canonical ?? (siteUrl + Astro.url.pathname);
 
 const business = {
-name: 'Bloom Exterior Services',
+name: 'Bloom Exteriors',
 streetAddress: '1600 W Plano Pkwy, STE 9',
 addressLocality: 'Plano',
 addressRegion: 'TX',
@@ -91,7 +91,7 @@ const bloomIcon = '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hi
 <body>
 <header class="site-header">
 <div class="nav-wrap">
-<a href="/" class="logo"><span class="logo-mark" set:html={bloomIcon} /><span class="logo-text">Bloom<span class="logo-accent"> Exterior Services</span></span></a>
+<a href="/" class="logo"><span class="logo-mark" set:html={bloomIcon} /><span class="logo-text">Bloom<span class="logo-accent"> Exteriors</span></span></a>
 <nav id="primary-nav">
 <ul>
 <li><a href="/services">Services</a></li>
@@ -113,7 +113,7 @@ const bloomIcon = '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hi
 <footer class="site-footer">
 <div class="container footer-grid">
 <div>
-<div class="footer-logo"><span class="logo-mark" set:html={bloomIcon} /><span class="logo-text">Bloom<span class="logo-accent"> Exterior Services</span></span></div>
+<div class="footer-logo"><span class="logo-mark" set:html={bloomIcon} /><span class="logo-text">Bloom<span class="logo-accent"> Exteriors</span></span></div>
 <p class="footer-blurb">Protecting and beautifying homes across Plano and the DFW metro with expert exterior services.</p>
 </div>
 <div>
