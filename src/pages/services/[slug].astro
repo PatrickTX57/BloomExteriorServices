@@ -11,7 +11,7 @@ const others = repairServices.filter((s) => s.slug !== service.slug);
 const steps = [
   { num: 1, title: 'Inspection', desc: 'We look at the problem in person and take photos.' },
   { num: 2, title: 'Written Estimate', desc: 'You get a clear, itemized quote before any work starts.' },
-  { num: 3, title: 'Repair', desc: 'Our crew does the work and keeps your property clean.' },
+  { num: 3, title: 'The Work', desc: 'Our crew does the work and keeps your property clean.' },
   { num: 4, title: 'Final Walkthrough', desc: 'We review the finished work with you.' },
 ];
 ---
@@ -29,7 +29,7 @@ const steps = [
 
   <section class="svc-grid">
     <div class="svc-box">
-      <h2>What we repair</h2>
+      <h2>What we do</h2>
       <ul>
         {service.fixes.map((f) => <li><span class="check">✓</span> {f}</li>)}
       </ul>
@@ -56,7 +56,7 @@ const steps = [
   </section>
 
   <section class="svc-others">
-    <h2>Other repairs we do</h2>
+    <h2>Other services we offer</h2>
     <div class="other-links">
       {others.map((o) => <a href={`/services/${o.slug}/`}>{o.name} &rarr;</a>)}
       <a href="/services">All services &rarr;</a>
