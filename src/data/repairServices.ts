@@ -8,11 +8,17 @@ export interface RepairService {
   intro: string;
   fixes: string[];
   signs: string[];
+  photo: string;
+  photoAlt: string;
+  photoCaption: string;
 }
 
 export const repairServices: RepairService[] = [
   {
     slug: 'roofing-repair',
+    photo: '/images/work/roofing-repair',
+    photoAlt: 'Shingles cut back and new underlayment going down during a roof repair',
+    photoCaption: 'A Bloom Exteriors roof repair in progress.',
     icon: '\u{1F3E0}',
     name: 'Roofing Repair',
     cardDesc: 'Leak, storm and wear repairs that keep water out and your roof doing its job.',
@@ -35,6 +41,9 @@ export const repairServices: RepairService[] = [
   },
   {
     slug: 'roof-replacement',
+    photo: '/images/work/roof-replacement',
+    photoAlt: 'Gray architectural shingle roof seen from the ridge',
+    photoCaption: 'A shingle roof from one of our roof inspections.',
     icon: '\u{1F3D7}\u{FE0F}',
     name: 'Roof Replacement',
     cardDesc: 'Full roof replacement when patching no longer makes sense, from tear-off to cleanup.',
@@ -57,6 +66,9 @@ export const repairServices: RepairService[] = [
   },
   {
     slug: 'siding-repair',
+    photo: '/images/work/siding-repair',
+    photoAlt: 'Painted vertical siding and white brick on a single-story home',
+    photoCaption: 'Siding and brick on a home Bloom Exteriors painted.',
     icon: '\u{1F9F1}',
     name: 'Siding Repair',
     cardDesc: 'Repairs for cracked, loose, rotted or storm-damaged siding.',
@@ -79,6 +91,9 @@ export const repairServices: RepairService[] = [
   },
   {
     slug: 'fascia-repair',
+    photo: '/images/work/fascia-repair',
+    photoAlt: 'Painted fascia corner and rafter tails under a shingle roof',
+    photoCaption: 'Fascia and rafter tails on a Bloom Exteriors fascia repair.',
     icon: '\u{1F528}',
     name: 'Fascia Repair',
     cardDesc: 'Rotted fascia and soffit repaired and sealed so water and pests stay out.',
@@ -100,6 +115,9 @@ export const repairServices: RepairService[] = [
   },
   {
     slug: 'exterior-painting',
+    photo: '/images/work/exterior-painting',
+    photoAlt: 'White painted brick, chimney and siding on a single-story home',
+    photoCaption: 'A home exterior Bloom Exteriors painted.',
     icon: '\u{1F3A8}',
     name: 'Exterior Painting',
     cardDesc: 'Exterior painting for siding, trim, fascia and doors, with the prep done right.',
