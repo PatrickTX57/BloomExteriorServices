@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const iconPin = '\u{1F4CD}';
 const iconPhone = '\u{1F4DE}';
 const iconClock = '\u{1F552}';
+const iconMail = '\u{2709}\u{FE0F}';
 const dash = '\u2013';
 ---
 <BaseLayout
@@ -14,7 +15,7 @@ const dash = '\u2013';
     <div class="contact-info">
       <div class="eyebrow">Contact Us</div>
       <h1>Let's Talk About Your Project</h1>
-      <p>Give us a call, or tap the chat button in the bottom corner of this page to send us a message.</p>
+      <p>Give us a call, email us, or tap the chat button in the bottom corner of this page to send us a message.</p>
       <div class="info-row">
         <div class="info-icon">{iconPin}</div>
         <div><strong>Address</strong><span>1600 W Plano Pkwy, STE 9<br />Plano, TX 75075</span></div>
@@ -22,6 +23,10 @@ const dash = '\u2013';
       <div class="info-row">
         <div class="info-icon">{iconPhone}</div>
         <div><strong>Phone</strong><a href="tel:4693789272">(469) 378-9272</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">{iconMail}</div>
+        <div><strong>Email</strong><a href="mailto:info@bloomexteriors.com">info@bloomexteriors.com</a></div>
       </div>
       <div class="info-row">
         <div class="info-icon">{iconClock}</div>

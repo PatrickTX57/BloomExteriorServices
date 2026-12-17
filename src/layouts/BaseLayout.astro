@@ -17,6 +17,7 @@ addressRegion: 'TX',
 postalCode: '75075',
 phoneDisplay: '(469) 378-9272',
 phoneHref: '4693789272',
+email: 'info@bloomexteriors.com',
 areaServed: ['Plano, TX', 'Frisco, TX', 'Allen, TX', 'McKinney, TX', 'Dallas-Fort Worth Metro'],
 };
 
@@ -25,6 +26,7 @@ const localBusinessSchema = {
 '@type': 'HomeAndConstructionBusiness',
 name: business.name,
 telephone: '+1-469-378-9272',
+email: 'info@bloomexteriors.com',
 address: {
 '@type': 'PostalAddress',
 streetAddress: business.streetAddress,
@@ -128,10 +130,11 @@ const bloomIcon = '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hi
 <ul>
 <li>{business.streetAddress}<br />{business.addressLocality}, {business.addressRegion} {business.postalCode}</li>
 <li><a href={'tel:' + business.phoneHref}>{business.phoneDisplay}</a></li>
+<li><a href={'mailto:' + business.email}>{business.email}</a></li>
 </ul>
 </div>
 </div>
-<div class="footer-bottom">&copy; {new Date().getFullYear()} {business.name}. All rights reserved.</div>
+<div class="footer-bottom">&copy; {new Date().getFullYear()} {business.name}. All rights reserved. <span class="footer-legal"><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a></span></div>
 </footer>
 
 <script>
@@ -391,6 +394,17 @@ max-width: 1140px;
 margin: 0 auto;
 padding-left: 24px;
 padding-right: 24px;
+}
+.footer-bottom a {
+color: #8c97a3;
+text-decoration: underline;
+}
+.footer-bottom a:hover {
+color: #ffffff;
+}
+.footer-legal {
+display: inline-block;
+margin-left: 8px;
 }
 
 @media (max-width: 900px) {
