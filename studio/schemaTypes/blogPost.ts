@@ -27,7 +27,6 @@ export default defineType({
           'Foundation Protection',
           'Drainage',
           'Automation',
-          'Landscaping',
           'Hardscaping',
           'Lighting',
         ],

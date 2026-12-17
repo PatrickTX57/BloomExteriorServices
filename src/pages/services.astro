@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { repairServices } from '../data/repairServices';
 
 const services = [
-  { icon: '\u{1F333}', title: 'Landscape', desc: 'Full landscape design and installation \u2014 beds, mulch, plantings, and clean lines that boost curb appeal year-round.' },
+  ...repairServices.map((r) => ({ icon: r.icon, title: r.name, desc: r.cardDesc, link: `/services/${r.slug}/`, linkText: `More about ${r.name.toLowerCase()}` })),
   { icon: '\u{1F30A}', title: 'Underground Drainage', desc: 'Underground drainage solutions that move water away from your home and yard before it becomes a problem.' },
   { icon: '\u{1FAA8}', title: 'French Drains', desc: 'French drain installation to redirect groundwater and keep low spots in your yard from flooding after storms.' },
   { icon: '\u{1F9F1}', title: 'Hardscape', desc: 'Patios, walkways, and retaining walls built with quality materials that stand up to Texas weather.' },
@@ -11,12 +12,12 @@ const services = [
 ---
 <BaseLayout
   title="Exterior Services | Bloom Exteriors"
-  description="Landscape design, underground drainage, French drains, hardscape, and permanent or holiday lighting for homes in Plano, Frisco, Allen, McKinney and the DFW metro."
+  description="Roofing, siding and fascia repair, exterior painting, drainage, French drains, hardscape and lighting for homes in Plano, Frisco, Allen, McKinney and DFW."
 >
   <div class="section-head">
     <div class="eyebrow">What We Do</div>
     <h1>Exterior Services Built to Last</h1>
-    <p>From a full landscape refresh to a French drain that finally solves your drainage headache, our licensed and insured crews handle every job with care.</p>
+    <p>From a roof leak to a French drain that finally solves your drainage headache, our licensed and insured crews handle every job with care.</p>
   </div>
   <div class="services-grid">
     {services.map((s) => (

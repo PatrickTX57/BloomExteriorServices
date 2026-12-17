@@ -5,7 +5,6 @@ export const blogCategories = [
   'Foundation Protection',
   'Drainage',
   'Automation',
-  'Landscaping',
   'Hardscaping',
   'Lighting',
 ] as const;

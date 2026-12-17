@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { repairServices } from '../../data/repairServices';
+
+export function getStaticPaths() {
+  return repairServices.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const others = repairServices.filter((s) => s.slug !== service.slug);
+const steps = [
+  { num: 1, title: 'Inspection', desc: 'We look at the problem in person and take photos.' },
+  { num: 2, title: 'Written Estimate', desc: 'You get a clear, itemized quote before any work starts.' },
+  { num: 3, title: 'Repair', desc: 'Our crew does the work and keeps your property clean.' },
+  { num: 4, title: 'Final Walkthrough', desc: 'We review the finished work with you.' },
+];
+---
+<BaseLayout title={service.title} description={service.description}>
+  <section class="svc-hero">
+    <div class="eyebrow">{service.icon} Our Services</div>
+    <h1>{service.name}</h1>
+    <p>{service.intro}</p>
+    <div class="btn-row">
+      <a href="tel:4693789272" class="btn">Call (469) 378-9272</a>
+      <a href="/contact" class="btn-outline">Contact Us</a>
+    </div>
+    <p class="chat-note">Or tap the chat button in the corner to send us a message.</p>
+  </section>
+
+  <section class="svc-grid">
+    <div class="svc-box">
+      <h2>What we repair</h2>
+      <ul>
+        {service.fixes.map((f) => <li><span class="check">✓</span> {f}</li>)}
+      </ul>
+    </div>
+    <div class="svc-box">
+      <h2>Signs it's time to call</h2>
+      <ul>
+        {service.signs.map((s) => <li><span class="check">✓</span> {s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="svc-steps">
+    <h2>How it works</h2>
+    <div class="steps">
+      {steps.map((s) => (
+        <div class="step">
+          <div class="step-num">{s.num}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="svc-others">
+    <h2>Other repairs we do</h2>
+    <div class="other-links">
+      {others.map((o) => <a href={`/services/${o.slug}/`}>{o.name} &rarr;</a>)}
+      <a href="/services">All services &rarr;</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .svc-hero {
+    max-width: 720px;
+    padding: 3rem 0 2rem;
+  }
+  .eyebrow {
+    color: var(--color-green);
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .svc-hero p {
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .btn-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+  .chat-note {
+    font-size: 14px !important;
+    margin-top: 12px;
+  }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 1rem 0 2.5rem;
+  }
+  .svc-box {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 26px 24px;
+  }
+  .svc-box h2 {
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+  }
+  .svc-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .svc-box li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .check {
+    color: var(--color-green);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .svc-steps h2,
+  .svc-others h2 {
+    font-size: 1.4rem;
+    margin-bottom: 18px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-bottom: 2.5rem;
+  }
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-green);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .step p {
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+  .other-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 4rem;
+  }
+  .other-links a {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 900px) {
+    .svc-grid {
+      grid-template-columns: 1fr;
+    }
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
