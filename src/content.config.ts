@@ -4,7 +4,6 @@ import { glob } from 'astro/loaders';
 export const blogCategories = [
   'Foundation Protection',
   'Drainage',
-  'Irrigation',
   'Automation',
   'Landscaping',
   'Hardscaping',
