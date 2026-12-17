@@ -34,6 +34,28 @@ export const repairServices: RepairService[] = [
     ],
   },
   {
+    slug: 'roof-replacement',
+    icon: '\u{1F3D7}\u{FE0F}',
+    name: 'Roof Replacement',
+    cardDesc: 'Full roof replacement when patching no longer makes sense, from tear-off to cleanup.',
+    title: 'Roof Replacement in Plano & the DFW Metro | Bloom Exteriors',
+    description: 'Full roof replacement for homes in Plano, Frisco, Allen, McKinney and the DFW metro, from tear-off to final cleanup. Free, no-obligation estimates from Bloom Exteriors.',
+    intro: 'We replace roofs on homes across Plano, Frisco, Allen, McKinney and the DFW metro when a roof is past the point where repairs make sense.',
+    fixes: [
+      'Tearing off the old shingles down to the roof deck',
+      'Replacing any rotted or damaged decking we find',
+      'New underlayment, flashing and vents',
+      'New shingles installed across the whole roof',
+      'Cleaning up nails and debris when the job is done',
+    ],
+    signs: [
+      'Leaks in more than one spot, or the same leak coming back',
+      'Shingles curling, cracking or missing across much of the roof',
+      'Storm or hail damage too widespread to patch',
+      'A roof deck that looks or feels like it sags',
+    ],
+  },
+  {
     slug: 'siding-repair',
     icon: '\u{1F9F1}',
     name: 'Siding Repair',
