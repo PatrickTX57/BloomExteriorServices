@@ -1,10 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Same Web3Forms setup as the slim top/bottom bars — see src/components/InspectionForm.astro
-const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY;
-const fallbackMailto = 'mailto:patricksweeneybiz@gmail.com?subject=New%20Website%20Contact%20Request';
-
 const iconPin = '\u{1F4CD}';
 const iconPhone = '\u{1F4DE}';
 const iconClock = '\u{1F552}';
@@ -13,13 +9,12 @@ const dash = '\u2013';
 <BaseLayout
   title="Contact Us | Bloom Exterior Services"
   description="Get in touch with Bloom Exterior Services for a free, no-obligation estimate. Serving Plano, Frisco, Allen, McKinney, and the DFW metro."
-  showForms={false}
 >
   <div class="contact-grid">
     <div class="contact-info">
       <div class="eyebrow">Contact Us</div>
       <h1>Let's Talk About Your Project</h1>
-      <p>Reach out by phone or the form and we'll get back to you within one business day.</p>
+      <p>Give us a call, or tap the chat button in the bottom corner of this page to send us a message.</p>
       <div class="info-row">
         <div class="info-icon">{iconPin}</div>
         <div><strong>Address</strong><span>1600 W Plano Pkwy, STE 9<br />Plano, TX 75075</span></div>
@@ -33,57 +28,14 @@ const dash = '\u2013';
         <div><strong>Hours</strong><span>Mon{dash}Fri: 8:00 AM {dash} 6:00 PM<br />Sat: 9:00 AM {dash} 2:00 PM</span></div>
       </div>
     </div>
-
-    <form action={accessKey ? 'https://api.web3forms.com/submit' : fallbackMailto} method="POST" id="contact-form">
-      {accessKey && <input type="hidden" name="access_key" value={accessKey} />}
-      {accessKey && <input type="hidden" name="subject" value="New Contact Form Submission — Bloom Exterior Services" />}
-      {accessKey && <input type="hidden" name="from_name" value="Bloom Exterior Services Website" />}
-
-      <div class="form-row">
-        <div><label for="firstName">First Name</label><input id="firstName" type="text" name="First Name" placeholder="Jane" required /></div>
-        <div><label for="lastName">Last Name</label><input id="lastName" type="text" name="Last Name" placeholder="Doe" required /></div>
-      </div>
-      <div class="form-row">
-        <div><label for="phone">Phone</label><input id="phone" type="tel" name="Phone" placeholder="(469) 555-0123" required /></div>
-        <div><label for="email">Email</label><input id="email" type="email" name="email" placeholder="jane@email.com" required /></div>
-      </div>
-      <div class="form-full">
-        <label for="service">Service Needed</label>
-        <select id="service" name="Service Needed">
-          <option>Siding Installation &amp; Repair</option>
-          <option>Exterior Painting</option>
-          <option>Pressure Washing</option>
-          <option>Gutter Installation &amp; Cleaning</option>
-          <option>Window &amp; Trim Work</option>
-          <option>Storm &amp; Roof Exterior Repair</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="form-full">
-        <label for="details">Project Details</label>
-        <textarea id="details" name="Project Details" placeholder="Tell us a bit about your project..."></textarea>
-      </div>
-      <div class="form-full h-captcha" data-captcha="true"></div>
-      <button type="submit">Request Free Estimate</button>
-    </form>
   </div>
 </BaseLayout>
-
-<script>
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    const hCaptcha = form.querySelector('textarea[name="h-captcha-response"]') as HTMLTextAreaElement | null;
-    if (!hCaptcha || !hCaptcha.value) {
-      e.preventDefault();
-      alert('Please complete the captcha to submit the form.');
-    }
-  });
-</script>
 
 <style>
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    max-width: 640px;
     gap: 50px;
     padding: 3rem 0 4rem;
   }

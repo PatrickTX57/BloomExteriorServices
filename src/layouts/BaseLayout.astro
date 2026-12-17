@@ -1,14 +1,11 @@
 ---
-import InspectionForm from '../components/InspectionForm.astro';
-
 export interface Props {
 title: string;
 description: string;
 canonical?: string;
-showForms?: boolean;
 }
 
-const { title, description, canonical, showForms = true } = Astro.props;
+const { title, description, canonical } = Astro.props;
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonicalUrl = canonical ?? (siteUrl + Astro.url.pathname);
 
@@ -106,13 +103,10 @@ const bloomIcon = '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hi
 </div>
 </header>
 
-{showForms && <InspectionForm variant="top" />}
-
 <main>
 <slot />
 </main>
 
-{showForms && <InspectionForm variant="bottom" />}
 
 <footer class="site-footer">
 <div class="container footer-grid">
@@ -148,9 +142,6 @@ const isOpen = nav?.classList.toggle('is-open');
 toggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
 });
 </script>
-
-<!-- Web3Forms hCaptcha client (spam protection for all forms) -->
-<script src="https://web3forms.com/client/script.js" async defer></script>
 
 <style is:global>
 :root {
