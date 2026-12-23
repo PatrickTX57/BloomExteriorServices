@@ -144,6 +144,27 @@ toggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
 });
 </script>
 
+<script>
+// Remember how this visit started, so the lead form can record the page and
+// campaign. Kept in this browser tab only and cleared when the tab closes.
+try {
+if (!sessionStorage.getItem('bloomLeadSource')) {
+const params = new URLSearchParams(location.search);
+const source: Record<string, string> = {
+landingPage: location.pathname,
+referrer: document.referrer ? new URL(document.referrer).hostname : 'direct',
+};
+['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach((key) => {
+const value = params.get(key);
+if (value) source[key] = value.slice(0, 200);
+});
+sessionStorage.setItem('bloomLeadSource', JSON.stringify(source));
+}
+} catch {
+// Storage is blocked: the form still works, without a source.
+}
+</script>
+
 <style is:global>
 :root {
 color-scheme: light;

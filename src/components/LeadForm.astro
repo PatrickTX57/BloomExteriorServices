@@ -1,0 +1,313 @@
+---
+// Lead form with an optional texting opt-in.
+// PREVIEW ONLY: submitting builds the record in the browser and shows it on the
+// page. There is no network call, so nothing is saved, texted or emailed.
+// Connect a real destination in the submit handler before this goes live.
+import { CONSENT_VERSION, consentText } from '../data/textConsent';
+
+export interface Props {
+  formName?: string;
+}
+const { formName = 'contact' } = Astro.props;
+
+const services = [
+  'Roofing repair',
+  'Roof replacement',
+  'Siding repair',
+  'Fascia repair',
+  'Exterior painting',
+  'Drainage',
+  'Hardscape',
+  'Permanent or holiday lighting',
+  'Something else',
+];
+---
+<form class="lead-form" id="lead-form" data-form-name={formName} data-consent-version={CONSENT_VERSION} novalidate>
+  <p class="preview-note"><strong>Preview only.</strong> This form doesn't send or save anything yet.</p>
+  <h2>Request a Free Estimate</h2>
+
+  <div class="form-row">
+    <div>
+      <label for="lf-first">First name</label>
+      <input id="lf-first" name="firstName" autocomplete="given-name" required />
+    </div>
+    <div>
+      <label for="lf-last">Last name</label>
+      <input id="lf-last" name="lastName" autocomplete="family-name" />
+    </div>
+  </div>
+  <div class="form-row">
+    <div>
+      <label for="lf-phone">Phone</label>
+      <input id="lf-phone" name="phone" type="tel" autocomplete="tel" />
+    </div>
+    <div>
+      <label for="lf-email">Email</label>
+      <input id="lf-email" name="email" type="email" autocomplete="email" />
+    </div>
+  </div>
+  <div class="form-full">
+    <label for="lf-address">Property address</label>
+    <input id="lf-address" name="address" autocomplete="street-address" />
+  </div>
+  <div class="form-full">
+    <label for="lf-service">What do you need help with?</label>
+    <select id="lf-service" name="service">
+      <option value="">Choose one</option>
+      {services.map((s) => <option value={s}>{s}</option>)}
+    </select>
+  </div>
+  <div class="form-full">
+    <label for="lf-message">Tell us about the project</label>
+    <textarea id="lf-message" name="message"></textarea>
+  </div>
+
+  <fieldset class="consent">
+    <legend>Text messages (optional)</legend>
+    <p class="consent-help">You can send this form without agreeing to texts.</p>
+    <label class="check-row">
+      <input type="checkbox" name="consentService" />
+      <span data-consent="service">{consentText.service}</span>
+    </label>
+    <label class="check-row">
+      <input type="checkbox" name="consentMarketing" />
+      <span data-consent="marketing">{consentText.marketing}</span>
+    </label>
+    <label class="check-row">
+      <input type="checkbox" name="consentTerms" />
+      <span data-consent="terms">I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.</span>
+    </label>
+    <p class="consent-help">The last box is only needed if you want texts.</p>
+  </fieldset>
+
+  <p class="form-error" id="lf-error" role="alert" hidden></p>
+  <button type="submit">Request My Free Estimate</button>
+  <p class="consent-links"><a href="/terms">Terms of Service</a> &middot; <a href="/privacy">Privacy Policy</a></p>
+</form>
+
+<section class="preview-result" id="lf-result" tabindex="-1" hidden>
+  <h2>Preview: this is what would be recorded</h2>
+  <p>Nothing was sent or saved. It disappears when you leave this page.</p>
+  <pre id="lf-record"></pre>
+</section>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const error = document.getElementById('lf-error');
+  const result = document.getElementById('lf-result');
+  const record = document.getElementById('lf-record');
+
+  const readSource = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem('bloomLeadSource') || '{}');
+    } catch {
+      return {};
+    }
+  };
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+    const service = data.has('consentService');
+    const marketing = data.has('consentMarketing');
+    const terms = data.has('consentTerms');
+    const wantsTexts = service || marketing;
+    const digits = value('phone').replace(/\D/g, '');
+    const email = form.querySelector<HTMLInputElement>('#lf-email');
+
+    let problem = '';
+    if (!value('firstName')) problem = 'Please add your first name.';
+    else if (!digits && !value('email')) problem = 'Please add a phone number or an email so we can reach you.';
+    else if (digits && digits.length < 10) problem = 'Please check the phone number.';
+    else if (value('email') && !email?.checkValidity()) problem = 'Please check the email address.';
+    else if (wantsTexts && !digits) problem = 'Please add a mobile number to get texts, or untick the text boxes.';
+    else if (wantsTexts && !terms) problem = 'To get texts, please also agree to the Terms of Service and Privacy Policy.';
+
+    if (error) {
+      error.textContent = problem;
+      error.hidden = !problem;
+    }
+    if (problem) {
+      if (result) result.hidden = true;
+      return;
+    }
+
+    // Save the words that were on the page, not a copy kept somewhere else.
+    const shown = (key: string) =>
+      (form.querySelector(`[data-consent="${key}"]`)?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const now = new Date().toISOString();
+
+    const lead = {
+      form: form.dataset.formName,
+      submittedAt: now,
+      submittedFrom: location.origin + location.pathname,
+      contact: {
+        firstName: value('firstName'),
+        lastName: value('lastName'),
+        phone: value('phone'),
+        email: value('email'),
+        address: value('address'),
+      },
+      request: { service: value('service'), message: value('message') },
+      source: readSource(),
+      textConsent: {
+        serviceTexts: service,
+        marketingTexts: marketing,
+        termsAndPrivacy: terms,
+        recordedAt: now,
+        wordingVersion: form.dataset.consentVersion,
+        wordingShown: { service: shown('service'), marketing: shown('marketing'), terms: shown('terms') },
+      },
+    };
+
+    // PREVIEW: show the record. Do not add a network call without approval.
+    if (record) record.textContent = JSON.stringify(lead, null, 2);
+    if (result) {
+      result.hidden = false;
+      result.focus();
+      result.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+<style>
+  .lead-form {
+    background: var(--color-bg-alt);
+    padding: 34px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+  }
+  .lead-form h2 {
+    margin: 0 0 20px;
+    font-size: 1.4rem;
+  }
+  .preview-note {
+    background: #fff6d6;
+    border: 1px solid #e6cf7a;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--color-navy);
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-full {
+    margin-bottom: 16px;
+  }
+  .lead-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 6px;
+  }
+  .lead-form input:not([type='checkbox']),
+  .lead-form textarea,
+  .lead-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #b9c2ca;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--color-text);
+  }
+  .lead-form input:focus-visible,
+  .lead-form textarea:focus-visible,
+  .lead-form select:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 1px;
+  }
+  .lead-form textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  .consent {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 16px 18px;
+    margin: 0 0 18px;
+    min-width: 0;
+  }
+  .consent legend {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--color-navy);
+    padding: 0 6px;
+  }
+  .consent-help {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+  .consent-help:last-child {
+    margin: 0;
+  }
+  .lead-form .check-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-text);
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .check-row input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-green);
+  }
+  .form-error {
+    color: #a32020;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+  .lead-form button {
+    width: 100%;
+  }
+  .consent-links {
+    text-align: center;
+    font-size: 13px;
+    margin: 14px 0 0;
+  }
+  .preview-result {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    scroll-margin-top: 90px;
+  }
+  .preview-result h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+  }
+  .preview-result pre {
+    background: var(--color-bg-alt);
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    .lead-form {
+      padding: 22px;
+    }
+  }
+</style>

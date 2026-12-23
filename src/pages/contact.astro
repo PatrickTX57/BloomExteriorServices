@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
 
 const iconPin = '\u{1F4CD}';
 const iconPhone = '\u{1F4DE}';
@@ -15,7 +16,7 @@ const dash = '\u2013';
     <div class="contact-info">
       <div class="eyebrow">Contact Us</div>
       <h1>Let's Talk About Your Project</h1>
-      <p>Give us a call, email us, or tap the chat button in the bottom corner of this page to send us a message.</p>
+      <p>Fill out the form, give us a call, email us, or tap the chat button in the bottom corner of this page.</p>
       <div class="info-row">
         <div class="info-icon">{iconPin}</div>
         <div><strong>Address</strong><span>1600 W Plano Pkwy, STE 9<br />Plano, TX 75075</span></div>
@@ -33,14 +34,17 @@ const dash = '\u2013';
         <div><strong>Hours</strong><span>Mon{dash}Fri: 8:00 AM {dash} 6:00 PM<br />Sat: 9:00 AM {dash} 2:00 PM</span></div>
       </div>
     </div>
+    <div>
+      <LeadForm formName="contact" />
+    </div>
   </div>
 </BaseLayout>
 
 <style>
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    max-width: 640px;
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
     gap: 50px;
     padding: 3rem 0 4rem;
   }
@@ -90,70 +94,8 @@ const dash = '\u2013';
     color: var(--color-green);
   }
 
-  form {
-    background: var(--color-bg-alt);
-    padding: 34px;
-    border-radius: 12px;
-    border: 1px solid var(--color-border);
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--color-navy);
-    margin-bottom: 6px;
-  }
-  input,
-  textarea,
-  select {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-  }
-  input:focus,
-  textarea:focus,
-  select:focus {
-    outline: none;
-    border-color: var(--color-green);
-  }
-  textarea {
-    resize: vertical;
-    min-height: 100px;
-  }
-  .form-full {
-    margin-bottom: 16px;
-  }
-  form button {
-    width: 100%;
-    background: var(--color-green);
-    color: #fff;
-    border: none;
-    padding: 14px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 6px;
-    transition: background 0.2s;
-  }
-  form button:hover {
-    background: var(--color-green-light);
-  }
   @media (max-width: 900px) {
     .contact-grid {
-      grid-template-columns: 1fr;
-    }
-    .form-row {
       grid-template-columns: 1fr;
     }
   }
