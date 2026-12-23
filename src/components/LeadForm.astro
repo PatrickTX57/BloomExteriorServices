@@ -1,8 +1,9 @@
 ---
 // Lead form with an optional texting opt-in.
-// PREVIEW ONLY: submitting builds the record in the browser and shows it on the
-// page. There is no network call, so nothing is saved, texted or emailed.
-// Connect a real destination in the submit handler before this goes live.
+// The form posts to /api/lead (functions/api/lead.ts). That passes the lead on
+// only when LEAD_WEBHOOK_URL is set in Cloudflare. Until then it hands the
+// checked record back and this page shows it: nothing is saved, texted or
+// emailed. Remove the preview note below when it goes live.
 import { CONSENT_VERSION, consentText } from '../data/textConsent';
 
 export interface Props {
@@ -62,6 +63,11 @@ const services = [
     <textarea id="lf-message" name="message"></textarea>
   </div>
 
+  <div class="lf-trap" aria-hidden="true">
+    <label for="lf-extra-note">Leave this blank</label>
+    <input id="lf-extra-note" name="extraNote" tabindex="-1" autocomplete="off" />
+  </div>
+
   <fieldset class="consent">
     <legend>Text messages (optional)</legend>
     <p class="consent-help">You can send this form without agreeing to texts.</p>
@@ -91,11 +97,18 @@ const services = [
   <pre id="lf-record"></pre>
 </section>
 
+<section class="preview-result" id="lf-thanks" tabindex="-1" hidden>
+  <h2>Thanks, we have your request</h2>
+  <p>We'll contact you to set up your free estimate. If it's urgent, call <a href="tel:4693789272">(469) 378-9272</a>.</p>
+</section>
+
 <script>
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
   const error = document.getElementById('lf-error');
   const result = document.getElementById('lf-result');
   const record = document.getElementById('lf-record');
+  const thanks = document.getElementById('lf-thanks');
+  const button = form?.querySelector('button');
 
   const readSource = () => {
     try {
@@ -105,7 +118,7 @@ const services = [
     }
   };
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
@@ -161,12 +174,31 @@ const services = [
       },
     };
 
-    // PREVIEW: show the record. Do not add a network call without approval.
-    if (record) record.textContent = JSON.stringify(lead, null, 2);
-    if (result) {
-      result.hidden = false;
-      result.focus();
-      result.scrollIntoView({ behavior: 'smooth' });
+    if (button) button.disabled = true;
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...lead, extraNote: value('extraNote') }),
+      });
+      const reply = await response.json();
+      if (!response.ok || !reply.ok) throw new Error('not accepted');
+
+      const show = reply.preview ? result : thanks;
+      if (reply.preview && record) record.textContent = JSON.stringify(reply.preview, null, 2);
+      if (!reply.preview) form.hidden = true;
+      if (show) {
+        show.hidden = false;
+        show.focus();
+        show.scrollIntoView({ behavior: 'smooth' });
+      }
+    } catch {
+      if (error) {
+        error.textContent = "That didn't go through. Please call us at (469) 378-9272.";
+        error.hidden = false;
+      }
+    } finally {
+      if (button) button.disabled = false;
     }
   });
 </script>
@@ -228,6 +260,10 @@ const services = [
   .lead-form textarea {
     resize: vertical;
     min-height: 100px;
+  }
+  .lf-trap {
+    position: absolute;
+    left: -9999px;
   }
   .consent {
     border: 1px solid var(--color-border);
